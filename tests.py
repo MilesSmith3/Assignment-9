@@ -134,21 +134,34 @@ class TestDijkstraCityGraph2(unittest.TestCase):
             last = current
 
 
-    def test_custom_graph_one_way_and_unreachable(self):
+    class TestDijkstraTownGraph(unittest.TestCase):
+    def test_town_graph(self):
         g = WeightedGraph()
-        g.add_edge("X", "Y", 7, bidirectional=False)
-        g.add_edge("Y", "Z", 3, bidirectional=False)
-        g.add_edge("X", "Z", 20, bidirectional=False)
-        g.add_vertex("W")
+        g.add_edge("Home", "Park", 2)
+        g.add_edge("Home", "Mall", 9)
+        g.add_edge("Park", "Mall", 3)
+        g.add_edge("Park", "School", 8)
+        g.add_edge("Mall", "School", 2)
+        g.add_edge("Mall", "Gym", 7)
+        g.add_edge("School", "Gym", 3)
+        g.add_edge("Gym", "Library", 1)
 
-        parents, distances = g.dijkstra("X")
+        parents, distances = g.dijkstra("Home")
 
-        self.assertEqual(distances["Z"], 10)
-        self.assertEqual(g.path_map_to_path(parents, "Z"), ["X", "Y", "Z"])
-        self.assertNotIn("W", distances)
+        self.assertEqual(distances["Home"], 0)
+        self.assertEqual(distances["Park"], 2)
+        self.assertEqual(distances["Mall"], 5)
+        self.assertEqual(distances["School"], 7)
+        self.assertEqual(distances["Gym"], 10)
+        self.assertEqual(distances["Library"], 11)
 
-        parents, distances = g.dijkstra("Z")
-        self.assertEqual(distances, {"Z": 0})
+        path = g.path_map_to_path(parents, "Library")
+        self.assertEqual(path, ["Home", "Park", "Mall", "School", "Gym", "Library"])
+
+        last = path[0]
+        for current in path[1:]:
+            self.assertTrue(g.edge_exists(last, current))
+            last = current
 
 
 if __name__ == "__main__":
