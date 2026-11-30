@@ -1,6 +1,6 @@
 # weighted_graph.py
 # A weighted graph stored using an adjacency list
-# Modified by:
+# Modified by: Miles Smith
 # Note: Please write this yourself, not using an LLM.
 from queue import PriorityQueue
 from dataclasses import dataclass
@@ -65,8 +65,19 @@ class WeightedGraph:
         parents = {start: start}
         distances = {start: 0}
         
-        # YOUR CODE HERE
-        
+        frontier = PriorityQueue()
+        frontier.put((0, start))
+        while not frontier.empty():
+            distance, current = frontier.get()
+            if distance > distances[current]:
+                continue
+            for edge in self.edges_from(current):
+                new_distance = distance + edge.weight
+                if edge.to not in distances or new_distance < distances[edge.to]:
+                    distances[edge.to] = new_distance
+                    parents[edge.to] = current
+                    frontier.put((new_distance, edge.to))
+
         return parents, distances
     
     
