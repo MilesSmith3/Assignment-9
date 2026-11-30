@@ -134,7 +134,7 @@ class TestDijkstraCityGraph2(unittest.TestCase):
             last = current
 
 
-    class TestDijkstraTownGraph(unittest.TestCase):
+class TestDijkstraTownGraph(unittest.TestCase):
     def test_town_graph(self):
         g = WeightedGraph()
         g.add_edge("Home", "Park", 2)
